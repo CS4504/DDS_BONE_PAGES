@@ -38,6 +38,8 @@ const layers = [...new Set(D.edges.map(e => e.layer))].sort();
 const papers = [...new Set(D.edges.map(e => e.paper).filter(p => p && p !== "background"))].sort();
 const state = { types: new Set(types.filter(t => !D.hidden.includes(t))),
                 layers: new Set(layers.filter(l => l !== "evidence")), paper: "all", focus: null, depth: 1 };
+const DEFAULT_PAPER = "Beck2012_Nanomedicine";   // the view opens on this paper; "all papers" is one click away
+if (papers.includes(DEFAULT_PAPER)) state.paper = DEFAULT_PAPER;
 
 function edgeColor(e) {
   if (e.layer === "property") return "#b07cc6";
@@ -54,7 +56,7 @@ function buildBar() {
   h += '<fieldset><legend>Edge layers</legend>' + layers.map(l =>
     `<label><input type="checkbox" data-k="layers" value="${esc(l)}" ${state.layers.has(l)?"checked":""}>${esc(l)}</label>`).join("") + '</fieldset>';
   h += '<fieldset><legend>Paper</legend><select id="paper"><option value="all">all papers</option>' +
-       papers.map(p => `<option>${esc(p)}</option>`).join("") + '</select></fieldset>';
+       papers.map(p => `<option${p === state.paper ? " selected" : ""}>${esc(p)}</option>`).join("") + '</select></fieldset>';
   h += '<fieldset><legend>Find</legend><input id="q" list="names" placeholder="gene, particle, pathway..." size="22">' +
        '<datalist id="names">' + D.nodes.filter(n => !["Finding","Experiment","Characterization"].includes(n.type))
          .map(n => `<option value="${esc(n.label)}">`).join("") + '</datalist> depth <select id="depth">' +
