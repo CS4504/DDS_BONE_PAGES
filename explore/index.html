@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore the Graph</title>
+<meta name="description" content="Interactive view of the nanoparticle–bone knowledge graph: 331 nodes and 838 links, each traceable to its source paper.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316140F'/%3E%3Cpath d='M9 22 16 10l7 12' stroke='%23FFC629' stroke-width='2.4' fill='none'/%3E%3Ccircle cx='9' cy='22' r='3.4' fill='%23FFC629'/%3E%3Ccircle cx='16' cy='10' r='3.4' fill='%23FFC629'/%3E%3Ccircle cx='23' cy='22' r='3.4' fill='%23FFC629'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+  body { display: flex; flex-direction: column; min-height: 100vh; }
+  .guide { padding: 18px 0 14px; border-bottom: 1px solid var(--line); }
+  .guide h1 { font: 600 26px/1.2 var(--serif); margin: 0 0 6px; }
+  .guide p { margin: 0; color: var(--ink-2); font-size: 15px; }
+  .tips { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px; font-size: 14px; color: var(--ink-3); }
+  .tips b { color: var(--ink); font-weight: 600; }
+  .frame { flex: 1; display: flex; padding: 16px 0 24px; }
+  .frame .wrap { max-width: 1400px; width: 100%; }
+  iframe { width: 100%; height: 780px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .small-screen { display: none; }
+  @media (max-width: 760px) { .small-screen { display: block; } iframe { height: 640px; } }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Back to the project page">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#16140F"/><path d="M9 22 16 10l7 12" stroke="#FFC629" stroke-width="2.4" fill="none"/><circle cx="9" cy="22" r="3.4" fill="#FFC629"/><circle cx="16" cy="10" r="3.4" fill="#FFC629"/><circle cx="23" cy="22" r="3.4" fill="#FFC629"/></svg>
+      <span>NP–Bone KG</span>
+    </a>
+    <nav class="nav" style="display:flex; position:static; flex-direction:row; padding:0; border:0; background:none" aria-label="Pages">
+      <a href="../">Project</a>
+      <a class="cta" href="graph.html">Full screen</a>
+    </nav>
+  </div>
+</header>
+
+<div class="guide">
+  <div class="wrap">
+    <h1>Explore the knowledge graph</h1>
+    <p>All 331 nodes and 838 links from five annotated papers. Findings, experiments and papers are hidden at first; switch them on in the filter bar.</p>
+    <div class="tips">
+      <span><b>Click</b> a node or link for its details and sources</span>
+      <span><b>Double-click</b> to show only its neighborhood</span>
+      <span><b>Filter</b> by node type, layer and paper</span>
+      <span><b>Search</b> by name</span>
+    </div>
+    <p class="small-screen small muted" style="margin-top:10px">On a phone, the full-screen view is easier to use.</p>
+  </div>
+</div>
+
+<div class="frame">
+  <div class="wrap">
+    <iframe src="graph.html" title="Interactive nanoparticle–bone knowledge graph" loading="lazy"></iframe>
+    <p class="small muted" style="margin-top:10px">Provisional: the annotations have not yet been reviewed by a domain expert. The view loads the vis-network library from a public CDN.</p>
+  </div>
+</div>
+</body>
+</html>
