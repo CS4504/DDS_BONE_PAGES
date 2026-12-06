@@ -37,13 +37,7 @@ const types = [...new Set(D.nodes.map(n => n.type))].sort();
 const layers = [...new Set(D.edges.map(e => e.layer))].sort();
 const papers = [...new Set(D.edges.map(e => e.paper).filter(p => p && p !== "background"))].sort();
 const state = { types: new Set(types.filter(t => !D.hidden.includes(t))),
-                layers: new Set(layers.filter(l => l !== "evidence" && l !== "property")), paper: "all", focus: null, depth: 1,
-                noEffect: false };
-const DEFAULT_PAPER = "Beck2012_Nanomedicine";
-if (papers.includes(DEFAULT_PAPER)) state.paper = DEFAULT_PAPER;
-const TOGGLES = [["property", "Particle properties"], ["background", "Textbook links"], ["noEffect", "“No effect” links"]];
-const isOn = k => k === "noEffect" ? state.noEffect : state.layers.has(k);
-const setOn = (k, v) => { if (k === "noEffect") state.noEffect = v; else v ? state.layers.add(k) : state.layers.delete(k); };
+                layers: new Set(layers.filter(l => l !== "evidence")), paper: "all", focus: null, depth: 1 };
 
 function edgeColor(e) {
   if (e.layer === "property") return "#b07cc6";
@@ -54,29 +48,26 @@ function edgeColor(e) {
 function buildBar() {
   const bar = document.getElementById("bar");
   if (!D.controls) { bar.style.display = "none"; return; }
-  const KEY = [["Nanoparticle", "particle"], ["Property", "property"], ["GeneProduct", "gene"], ["Pathway", "pathway"],
-               ["BiologicalProcess", "cell process"], ["BonePhenotype", "bone outcome"]];
-  let h = '<fieldset><legend>Key</legend>' + KEY.map(([t, name]) =>
-    `<span style="margin-right:10px;white-space:nowrap"><span class="sw" style="background:${D.colors[t]||"#95a5a6"}"></span>${name}</span>`).join("") +
-    '<span style="white-space:nowrap;margin-right:10px"><span style="display:inline-block;width:16px;height:2px;background:#2e86de;vertical-align:middle;margin-right:4px"></span>raises</span>' +
-    '<span style="white-space:nowrap"><span style="display:inline-block;width:16px;height:2px;background:#c0392b;vertical-align:middle;margin-right:4px"></span>lowers</span></fieldset>';
-  h += '<fieldset><legend>Show</legend>' + TOGGLES.map(([k, name]) =>
-    `<label><input type="checkbox" data-t="${k}" ${isOn(k)?"checked":""}>${name}</label>`).join("") + '</fieldset>';
+  let h = '<fieldset><legend>Node types</legend>' + types.map(t =>
+    `<label><input type="checkbox" data-k="types" value="${esc(t)}" ${state.types.has(t)?"checked":""}>` +
+    `<span class="sw" style="background:${D.colors[t]||"#95a5a6"}"></span>${esc(t)}</label>`).join("") + '</fieldset>';
+  h += '<fieldset><legend>Edge layers</legend>' + layers.map(l =>
+    `<label><input type="checkbox" data-k="layers" value="${esc(l)}" ${state.layers.has(l)?"checked":""}>${esc(l)}</label>`).join("") + '</fieldset>';
   h += '<fieldset><legend>Paper</legend><select id="paper"><option value="all">all papers</option>' +
-       papers.map(p => `<option${p === state.paper ? " selected" : ""}>${esc(p)}</option>`).join("") + '</select></fieldset>';
+       papers.map(p => `<option>${esc(p)}</option>`).join("") + '</select></fieldset>';
   h += '<fieldset><legend>Find</legend><input id="q" list="names" placeholder="gene, particle, pathway..." size="22">' +
        '<datalist id="names">' + D.nodes.filter(n => !["Finding","Experiment","Characterization"].includes(n.type))
          .map(n => `<option value="${esc(n.label)}">`).join("") + '</datalist> depth <select id="depth">' +
        [1,2,3].map(d => `<option>${d}</option>`).join("") + '</select> <button id="go">Focus</button> <button id="reset">Show all</button></fieldset>';
   h += '<span id="status"></span>';
   bar.innerHTML = h;
-  bar.querySelectorAll("input[data-t]").forEach(cb => cb.addEventListener("change", () => {
-    setOn(cb.dataset.t, cb.checked); refresh(); }));
+  bar.querySelectorAll("input[type=checkbox]").forEach(cb => cb.addEventListener("change", () => {
+    const set = state[cb.dataset.k]; cb.checked ? set.add(cb.value) : set.delete(cb.value); refresh(); }));
   document.getElementById("paper").addEventListener("change", ev => { state.paper = ev.target.value; refresh(); });
   document.getElementById("depth").addEventListener("change", ev => { state.depth = +ev.target.value; refresh(); });
   const go = () => { const q = document.getElementById("q").value.trim().toLowerCase(); if (!q) return;
     const hit = D.nodes.find(n => n.label.toLowerCase() === q) || D.nodes.find(n => n.label.toLowerCase().includes(q));
-    if (hit) { state.types.add(hit.type); focusOn(hit.id); } else setStatus("no match for '" + q + "'"); };
+    if (hit) { state.types.add(hit.type); syncChecks(); focusOn(hit.id); } else setStatus("no match for '" + q + "'"); };
   document.getElementById("go").addEventListener("click", go);
   document.getElementById("q").addEventListener("keydown", ev => { if (ev.key === "Enter") go(); });
   document.getElementById("reset").addEventListener("click", () => { state.focus = null; refresh(); network && network.fit(); });
@@ -89,7 +80,6 @@ let nodesDS, edgesDS, network, visibleNodes = new Set(), visibleEdges = new Set(
 function computeVisible() {
   let es = D.edges.map((e, i) => [i, e]).filter(([i, e]) =>
     state.layers.has(e.layer) && state.types.has(byId[e.from]?.type) && state.types.has(byId[e.to]?.type) &&
-    (state.noEffect || e.layer !== "claim" || Number(e.sign) !== 0) &&
     (state.paper === "all" || e.paper === state.paper || e.layer === "background" || e.layer === "property"));
   let ns;
   if (state.focus) {
@@ -107,8 +97,7 @@ function computeVisible() {
     es = es.filter(([, e]) => ns.has(e.from) && ns.has(e.to) || (e.layer === "property" && ns.has(e.from)));
     es.forEach(([, e]) => { ns.add(e.from); ns.add(e.to); });
   } else {
-    ns = new Set();
-    es.forEach(([, e]) => { ns.add(e.from); ns.add(e.to); });
+    ns = new Set(D.nodes.filter(n => state.types.has(n.type)).map(n => n.id));
   }
   visibleNodes = ns; visibleEdges = new Set(es.map(([i]) => i));
 }
@@ -125,21 +114,14 @@ function refresh() {
              highlight: { background: D.colors[n.type] || "#95a5a6", border: "#000" } },
     borderWidth: n.id === state.focus ? 3 : 1,
     font: { size: n.type === "Finding" ? 9 : 12, color: n.type === "Property" ? "#fff" : "#222" } })));
-  const groups = new Map();
-  D.edges.forEach((e, i) => { if (!visibleEdges.has(i)) return;
-    const k = [e.from, e.to, e.layer, Math.sign(Number(e.sign) || 0)].join("|");
-    if (!groups.has(k)) groups.set(k, []); groups.get(k).push(i); });
-  edgesDS.add([...groups.values()].map(ids => [ids[0], D.edges[ids[0]], ids]).map(([i, e, ids]) => ({
-    id: i, from: e.from, to: e.to, arrows: "to", count: ids.length,
-    label: "",
-    dashes: e.layer === "background" ? [6, 4] : e.layer === "property" ? [2, 3] : Number(e.sign) === 0 && e.layer === "claim" ? [1, 3] : false,
-    color: { color: edgeColor(e), highlight: "#000" }, width: (e.layer === "claim" ? 1.6 : 1) + Math.min(ids.length - 1, 4) * 0.9,
+  edgesDS.add(D.edges.map((e, i) => [i, e]).filter(([i]) => visibleEdges.has(i)).map(([i, e]) => ({
+    id: i, from: e.from, to: e.to, arrows: "to",
+    label: (e.layer === "claim" || e.layer === "background") ? e.relation : "",
+    dashes: e.layer === "background" ? [6, 4] : e.layer === "property" ? [2, 3] : e.sign === 0 && e.layer === "claim" ? [1, 3] : false,
+    color: { color: edgeColor(e), highlight: "#000" }, width: e.layer === "claim" ? 1.8 : 1,
     font: { size: 9, align: "middle", color: "#555", strokeWidth: 3 },
-    title: ids.length > 1
-      ? `${byId[e.from]?.label} → ${byId[e.to]?.label}: ${ids.length} claims (${[...new Set(ids.map(j => D.edges[j].paper))].join(", ")})`
-      : `${byId[e.from]?.label} -[${e.relation}]-> ${byId[e.to]?.label}  (${e.paper})` })));
-  setStatus(`${visibleNodes.size} nodes, ${groups.size} links` + (state.focus ? ` around "${byId[state.focus].label}"` : ""));
-  if (network) { network.setOptions({ physics: { enabled: true } }); network.stabilize(200); }
+    title: `${byId[e.from]?.label} -[${e.relation}]-> ${byId[e.to]?.label}  (${e.paper})` })));
+  setStatus(`${visibleNodes.size} nodes, ${visibleEdges.size} edges` + (state.focus ? ` around "${byId[state.focus].label}"` : ""));
 }
 
 function focusOn(id) { state.focus = id; refresh(); showNode(id); if (network) { network.selectNodes([id]); network.focus(id, { scale: 1.1, animation: true }); } }
@@ -160,7 +142,7 @@ function showNode(id) {
   document.getElementById("side").innerHTML = `<h3>${esc(n.label)}</h3><div class="muted">${esc(n.type)} · ${esc(n.id)}</div>` +
     (rows ? `<table>${rows}</table>` : "<p></p>") +
     `<b>${inc.length} relationships</b>` + inc.map(e => edgeHtml(e, id)).join("") +
-    (ev ? `<p class="muted">Backed by ${ev} evidence links to measured findings and experiments.</p>` : "");
+    (ev ? `<p class="muted">${ev} evidence links (findings, experiments) — turn on the evidence layer and Finding type to see them.</p>` : "");
 }
 function showEdge(i) {
   const e = D.edges[i];
@@ -175,14 +157,14 @@ function start() {
   buildBar(); computeVisible();
   nodesDS = new vis.DataSet(); edgesDS = new vis.DataSet();
   network = new vis.Network(document.getElementById("net"), { nodes: nodesDS, edges: edgesDS }, {
-    physics: { solver: "forceAtlas2Based", forceAtlas2Based: { gravitationalConstant: -90, springLength: 150 },
+    physics: { solver: "forceAtlas2Based", forceAtlas2Based: { gravitationalConstant: -60, springLength: 120 },
                stabilization: { iterations: 300 } },
     interaction: { hover: true, tooltipDelay: 150, navigationButtons: true, keyboard: true },
     edges: { smooth: { type: "dynamic" } } });
   refresh();
   network.on("click", p => { if (p.nodes.length) showNode(p.nodes[0]); else if (p.edges.length) showEdge(p.edges[0]); });
   network.on("doubleClick", p => { if (p.nodes.length) focusOn(p.nodes[0]); });
-  network.on("stabilizationIterationsDone", () => { network.setOptions({ physics: { enabled: false } }); network.fit(); });
+  network.once("stabilizationIterationsDone", () => network.setOptions({ physics: { stabilization: false } }));
 }
 (function load(i) {
   if (window.vis && window.vis.Network) return start();
