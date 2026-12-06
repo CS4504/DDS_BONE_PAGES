@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nanoparticle–Bone Knowledge Graph</title>
+<title>Mapping How Nanoparticles Affect Bone Density</title>
 <meta name="description" content="A provenance-preserving knowledge graph that joins scattered research on how engineered nanoparticles affect bone. Kennesaw State University capstone project.">
-<meta property="og:title" content="Nanoparticle–Bone Knowledge Graph">
+<meta property="og:title" content="Mapping How Nanoparticles Affect Bone Density">
 <meta property="og:description" content="Joining scattered research on nanoparticles and osteoporosis into one traceable graph.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/img/explainer.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316140F'/%3E%3Cpath d='M9 22 16 10l7 12' stroke='%23FFC629' stroke-width='2.4' fill='none'/%3E%3Ccircle cx='9' cy='22' r='3.4' fill='%23FFC629'/%3E%3Ccircle cx='16' cy='10' r='3.4' fill='%23FFC629'/%3E%3Ccircle cx='23' cy='22' r='3.4' fill='%23FFC629'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/story.css">
 </head>
 <body>
 
@@ -44,8 +45,7 @@
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <p class="eyebrow">Kennesaw State University · AI 7993 Capstone · Fall 2026</p>
-        <h1>Mapping how nanoparticles affect bone</h1>
+        <h1>Mapping How Nanoparticles Affect Bone Density</h1>
         <p class="lede">Research on nanoparticles for osteoporosis is scattered: each paper tests a few particles, a few genes and one or two cell models. We built a knowledge graph that joins those findings, with every link traced back to the paper, page, experiment, dose and cell model behind it.</p>
         <div class="btns">
           <a class="btn primary" href="explore/">Explore the graph</a>
@@ -77,31 +77,31 @@
     <div class="section-head">
       <p class="kicker">Background</p>
       <h2>Why study nanoparticles and bone?</h2>
-      <p>Bone is rebuilt throughout life. Osteoblasts lay down new bone and osteoclasts remove old bone, and the skeleton stays healthy only while the two stay in balance.<sup class="ref"><a href="#r13">13</a></sup> Osteoporosis develops when removal wins for long enough: the internal lattice of the bone thins until the hip, spine or wrist can break in an ordinary fall.</p>
+      <p>Bone is rebuilt throughout life. Osteoblasts lay down new bone and osteoclasts remove old bone, and the skeleton stays healthy only while the two stay in balance. Osteoporosis develops when removal wins for long enough: the internal lattice of the bone thins until the hip, spine or wrist can break in an ordinary fall.</p>
     </div>
 
     <div class="grid-3" style="margin-bottom:20px">
       <div class="card tint">
         <div class="big">10.2M</div>
-        <p>U.S. adults aged 50 and older had osteoporosis in 2010, and another <b>43.4 million</b> had low bone mass.<sup class="ref"><a href="#r9">9</a></sup></p>
+        <p>U.S. adults aged 50 and older had osteoporosis in 2010, and another <b>43.4 million</b> had low bone mass.</p>
       </div>
       <div class="card tint">
         <div class="big">12.6%</div>
-        <p>of U.S. adults aged 50 and older had osteoporosis in 2017–2018, and <b>43.1%</b> had low bone mass.<sup class="ref"><a href="#r10">10</a></sup></p>
+        <p>of U.S. adults aged 50 and older had osteoporosis in 2017–2018, and <b>43.1%</b> had low bone mass.</p>
       </div>
       <div class="card tint">
         <div class="big">$17B</div>
-        <p>was the cost of more than <b>2 million</b> osteoporosis-related fractures in 2005. Hip fractures were 14% of the fractures but 72% of the cost.<sup class="ref"><a href="#r11">11</a></sup></p>
+        <p>was the cost of more than <b>2 million</b> osteoporosis-related fractures in 2005. Hip fractures were 14% of the fractures but 72% of the cost.</p>
       </div>
     </div>
-    <p class="muted small">A model of U.S. women aged 65 and older projects annual fractures rising from 1.9 million in 2018 to 3.2 million by 2040, with yearly costs growing from $57 billion to more than $95 billion.<sup class="ref"><a href="#r12">12</a></sup></p>
+    <p class="muted small">A model of U.S. women aged 65 and older projects annual fractures rising from 1.9 million in 2018 to 3.2 million by 2040, with yearly costs growing from $57 billion to more than $95 billion.</p>
 
     <div class="grid-2" style="margin-top:44px; align-items:center">
       <div>
         <h3>Silica nanoparticles</h3>
         <p>Engineered nanoparticles are interesting because almost everything about them can be designed: the material, size, shape, surface chemistry, and whether a core of another material sits inside.</p>
-        <p>The particle at the center of this work, <b>NP1</b>, is a 50&nbsp;nm sphere of amorphous silica (silicon dioxide) with a silanol surface.<sup class="ref"><a href="#r1">1</a></sup> Bone cells take it up, and it acts on both sides of the balance. It promotes osteoblast differentiation, partly by stimulating autophagy, and increases mineral formation.<sup class="ref"><a href="#r1">1</a>,<a href="#r6">6</a></sup> It also blocks the formation of osteoclasts through NF-κB signaling.<sup class="ref"><a href="#r1">1</a>,<a href="#r7">7</a></sup> A version with a magnetic core and a PEG coating raised bone mineral density in young mice<sup class="ref"><a href="#r1">1</a></sup> and reversed age-related bone loss in old mice.<sup class="ref"><a href="#r4">4</a></sup></p>
-        <p class="muted small">The same group also studied nanoparticles of hydroxyapatite, the mineral bone itself is built from, with quite different effects on bone marker genes.<sup class="ref"><a href="#r3">3</a>,<a href="#r5">5</a></sup></p>
+        <p>The particle at the center of this work, <b>NP1</b>, is a 50&nbsp;nm sphere of amorphous silica (silicon dioxide) with a silanol surface. Bone cells take it up, and it acts on both sides of the balance. It promotes osteoblast differentiation, partly by stimulating autophagy, and increases mineral formation. It also blocks the formation of osteoclasts through NF-κB signaling. A version with a magnetic core and a PEG coating raised bone mineral density in young mice and reversed age-related bone loss in old mice.</p>
+        <p class="muted small">The same group also studied nanoparticles of hydroxyapatite, the mineral bone itself is built from, with quite different effects on bone marker genes.</p>
       </div>
       <figure class="figure">
         <img src="assets/img/silica.svg" width="1990" height="1193" alt="Schematic: a 50 nm amorphous silica nanoparticle is taken up by bone cells; in osteoblasts it raises differentiation, ALP and mineral formation; in osteoclasts it lowers NF-kB signaling and osteoclast formation; the net effect is higher bone mineral density in young and aged mice." loading="lazy">
@@ -145,9 +145,9 @@
 
     <div class="pipeline">
       <div class="step"><h3>Collect</h3><p>14 PDFs: 11 research articles, a book chapter and two supplements.</p></div>
-      <div class="step"><h3>Read</h3><p>MinerU turns each PDF into text, tables and figure crops.<sup class="ref"><a href="#r14">14</a></sup></p></div>
+      <div class="step"><h3>Read</h3><p>MinerU turns each PDF into text, tables and figure crops.</p></div>
       <div class="step"><h3>Annotate</h3><p>Five papers recorded in one workbook: 209 measured results and 78 claims, in a fixed vocabulary.</p></div>
-      <div class="step"><h3>Build</h3><p>Names are matched and findings become nodes and links in a NetworkX graph.<sup class="ref"><a href="#r15">15</a></sup></p></div>
+      <div class="step"><h3>Build</h3><p>Names are matched and findings become nodes and links in a NetworkX graph.</p></div>
       <div class="step"><h3>Ask</h3><p>Known-answer checks, signed path search, and cross-paper patterns and gaps.</p></div>
     </div>
 
@@ -159,7 +159,7 @@
       <div>
         <h3>Every link keeps its evidence</h3>
         <p>The <b>evidence layer</b> (747 links) ties each measured result to its particle, target, experiment and paper. The <b>claim layer</b> (78 links) holds what the authors state, and each claim keeps pointers to the findings behind it. A small <b>background layer</b> (13 links) adds textbook steps such as “osteoclast differentiation leads to bone resorption”.</p>
-        <p>This matters because context changes the answer. Silica blocks NF-κB in bone cells but has no effect on it in kidney cells.<sup class="ref"><a href="#r1">1</a></sup> A flat graph would show that as a contradiction. Keeping the findings underneath shows it as context.</p>
+        <p>This matters because context changes the answer. Silica blocks NF-κB in bone cells but has no effect on it in kidney cells. A flat graph would show that as a contradiction. Keeping the findings underneath shows it as context.</p>
         <h3 style="margin-top:22px">One node per real thing</h3>
         <p>Papers write the same gene in different ways (<i>ALP</i>, <i>Alp</i>, “ALP activity”). An alias table maps 85% of names to standard identifiers, and particles are matched on their properties, so 14 particle entries collapse to 8 distinct particles.</p>
       </div>
@@ -213,7 +213,7 @@
       <div class="card">
         <div class="big">13</div>
         <h3>testable hypotheses</h3>
-        <p class="small">Each pairs a mechanism from one paper with a particle effect from another. Example: does 50 nm silica, which raises osteopontin, also act through the FGF receptor that hydroxyapatite needs?<sup class="ref"><a href="#r5">5</a></sup></p>
+        <p class="small">Each pairs a mechanism from one paper with a particle effect from another. Example: does 50 nm silica, which raises osteopontin, also act through the FGF receptor that hydroxyapatite needs?</p>
       </div>
     </div>
 
@@ -241,11 +241,11 @@
     <div class="grid-2" style="margin-top:44px">
       <div>
         <h3>Which properties matter? A careful example</h3>
-        <p>Ha 2014 compared NP1 with versions that differ in one property at a time.<sup class="ref"><a href="#r2">2</a></sup> In marrow stromal cells, a PEG coating barely changed the dose needed for half the maximum mineral formation. The magnetic-core particle needed far more.</p>
+        <p>Ha 2014 compared NP1 with versions that differ in one property at a time. In marrow stromal cells, a PEG coating barely changed the dose needed for half the maximum mineral formation. The magnetic-core particle needed far more.</p>
         <p>It is tempting to read that as “a magnetic core cuts potency thirty-fold”. The authors argue otherwise: the core makes each particle about 27% heavier, so the same dose by weight delivers about 25% fewer particles. They attribute the gap to particle number, not the core itself. Because the graph stores dose by mass, as the papers report it, this is a limit the representation has to make visible.</p>
       </div>
       <div class="card">
-        <p class="small muted" style="margin-bottom:14px">Dose for half-maximum mineral formation (EC50, µg/mL; lower is more potent). Ha 2014, Table 2.<sup class="ref"><a href="#r2">2</a></sup></p>
+        <p class="small muted" style="margin-bottom:14px">Dose for half-maximum mineral formation (EC50, µg/mL; lower is more potent). Ha 2014, Table 2.</p>
         <div class="bars">
           <div class="bar-row"><div class="bar-label">NP1<small>bare silica · BMSC</small></div><div class="bar-track"><div class="bar" style="width:3.1%"></div><span class="bar-val" style="left:calc(3.1% + 8px)">1.0</span></div></div>
           <div class="bar-row"><div class="bar-label">NP1-PEG<small>PEG coat · BMSC</small></div><div class="bar-track"><div class="bar" style="width:4%"></div><span class="bar-val" style="left:calc(4% + 8px)">1.3</span></div></div>
@@ -322,7 +322,7 @@
       <div>
         <p class="kicker" style="color:var(--gold)">Interactive</p>
         <h2 id="explore-h">Explore the full graph</h2>
-        <p>Drag, zoom and filter all 331 nodes and 838 links. Click a node to see its properties and every claim about it, with the paper, page, context and confidence. Double-click to show only its neighborhood.</p>
+        <p>See how the particles connect, through genes, pathways and cell processes, to bone outcomes. Click a node to see its properties and every claim about it, with the paper, page, context and confidence. Double-click to show only its neighborhood.</p>
         <div class="btns" style="margin-top:20px">
           <a class="btn primary" href="explore/">Open the explorer</a>
           <a class="btn ghost" href="explore/graph.html">Full-screen view</a>
@@ -352,66 +352,6 @@
         <p class="small">Looks for every quote the AI gives in the paper's own text and grades it as verbatim, a near copy, a paraphrase or not found. The share not found estimates made-up evidence.</p>
       </div>
     </div>
-    <div style="margin-top:22px">
-      <span class="status">Status: no scores yet</span>
-      <p class="small muted" style="margin-top:12px">The first full run stopped on the free service's overload and quota errors. In a small pilot on a three-page paper, automated checks found all 22 of the AI's quotes on the pages it cited but could not find 6 of 9 reported numbers, which is why quotes and numbers are checked separately. A teammate's separate harness also records every scoring run for comparison over time.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ================================================================ limits -->
-<section id="limits">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="kicker">Honest limits</p>
-      <h2>What the graph can't tell us yet</h2>
-    </div>
-    <div class="grid-2">
-      <div>
-        <h3>Limits</h3>
-        <div class="chips">
-          <span class="chip">Annotations not yet expert-reviewed</span>
-          <span class="chip">Five related papers from one group</span>
-          <span class="chip">Material, shape and crystallinity change together</span>
-          <span class="chip">Dose by mass, not particle number</span>
-          <span class="chip">Silica and hydroxyapatite mechanisms don't connect yet</span>
-        </div>
-      </div>
-      <div>
-        <h3>Next steps</h3>
-        <div class="chips">
-          <span class="chip gold">Expert verification</span>
-          <span class="chip gold">First scored AI extraction</span>
-          <span class="chip gold">Annotate Ha 2018 (size, surface, composition)<sup class="ref"><a href="#r8">8</a></sup></span>
-          <span class="chip gold">Annotate Arnst 2023 (NF-κB and MAPK)<sup class="ref"><a href="#r7">7</a></sup></span>
-          <span class="chip gold">Lab tests of top hypotheses</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================================================================ references -->
-<section id="references">
-  <div class="wrap">
-    <div class="section-head"><p class="kicker">Sources</p><h2>References</h2></div>
-    <ol class="refs">
-      <li id="r1">G. R. Beck Jr. et al., “Bioactive silica-based nanoparticles stimulate bone-forming osteoblasts, suppress bone-resorbing osteoclasts, and enhance bone mineral density in vivo,” <i>Nanomedicine: NBM</i>, vol. 8, pp. 793–803, 2012. <a href="https://doi.org/10.1016/j.nano.2011.11.003">doi:10.1016/j.nano.2011.11.003</a></li>
-      <li id="r2">S.-W. Ha et al., “Bio-active engineered 50 nm silica nanoparticles with bone anabolic activity: Therapeutic index, effective concentration, and cytotoxicity profile in vitro,” <i>Toxicology in Vitro</i>, vol. 28, pp. 354–364, 2014. <a href="https://doi.org/10.1016/j.tiv.2013.12.001">doi:10.1016/j.tiv.2013.12.001</a></li>
-      <li id="r3">S.-W. Ha et al., “Nano-hydroxyapatite modulates osteoblast lineage commitment by stimulation of DNA methylation and regulation of gene expression,” <i>Biomaterials</i>, vol. 65, pp. 32–42, 2015. <a href="https://doi.org/10.1016/j.biomaterials.2015.06.039">doi:10.1016/j.biomaterials.2015.06.039</a></li>
-      <li id="r4">M. N. Weitzmann et al., “Bioactive silica nanoparticles reverse age-associated bone loss in mice,” <i>Nanomedicine: NBM</i>, vol. 11, pp. 959–967, 2015. <a href="https://doi.org/10.1016/j.nano.2015.01.013">doi:10.1016/j.nano.2015.01.013</a></li>
-      <li id="r5">S.-W. Ha et al., “Nano-hydroxyapatite stimulation of gene expression requires Fgf receptor, phosphate transporter, and Erk1/2 signaling,” <i>ACS Applied Materials &amp; Interfaces</i>, vol. 9, pp. 39185–39196, 2017. <a href="https://doi.org/10.1021/acsami.7b12029">doi:10.1021/acsami.7b12029</a></li>
-      <li id="r6">S.-W. Ha, M. N. Weitzmann, G. R. Beck Jr., “Bioactive silica nanoparticles promote osteoblast differentiation through stimulation of autophagy and direct association with LC3 and p62,” <i>ACS Nano</i>, vol. 8, no. 6, pp. 5898–5910, 2014. <a href="https://doi.org/10.1021/nn5009879">doi:10.1021/nn5009879</a></li>
-      <li id="r7">J. Arnst et al., “Bioactive silica nanoparticles target autophagy, NF-κB, and MAPK pathways to inhibit osteoclastogenesis,” <i>Biomaterials</i>, vol. 301, 122238, 2023. <a href="https://doi.org/10.1016/j.biomaterials.2023.122238">doi:10.1016/j.biomaterials.2023.122238</a></li>
-      <li id="r8">S.-W. Ha et al., “Bioactive effects of silica nanoparticles on bone cells are size, surface, and composition dependent,” <i>Acta Biomaterialia</i>, vol. 82, pp. 184–196, 2018. <a href="https://doi.org/10.1016/j.actbio.2018.10.018">doi:10.1016/j.actbio.2018.10.018</a></li>
-      <li id="r9">N. C. Wright et al., “The recent prevalence of osteoporosis and low bone mass in the United States based on bone mineral density at the femoral neck or lumbar spine,” <i>J. Bone Miner. Res.</i>, vol. 29, no. 11, pp. 2520–2526, 2014. <a href="https://doi.org/10.1002/jbmr.2269">doi:10.1002/jbmr.2269</a></li>
-      <li id="r10">N. Sarafrazi, E. A. Wambogo, J. A. Shepherd, “Osteoporosis or low bone mass in older adults: United States, 2017–2018,” NCHS Data Brief no. 405, 2021. <a href="https://www.cdc.gov/nchs/products/databriefs/db405.htm">cdc.gov/nchs/products/databriefs/db405.htm</a></li>
-      <li id="r11">R. Burge et al., “Incidence and economic burden of osteoporosis-related fractures in the United States, 2005–2025,” <i>J. Bone Miner. Res.</i>, vol. 22, no. 3, pp. 465–475, 2007. <a href="https://doi.org/10.1359/jbmr.061113">doi:10.1359/jbmr.061113</a></li>
-      <li id="r12">E. M. Lewiecki et al., “Healthcare policy changes in osteoporosis can improve outcomes and reduce costs in the United States,” <i>JBMR Plus</i>, vol. 3, no. 9, e10192, 2019. <a href="https://doi.org/10.1002/jbm4.10192">doi:10.1002/jbm4.10192</a></li>
-      <li id="r13">L. J. Raggatt and N. C. Partridge, “Cellular and molecular mechanisms of bone remodeling,” <i>J. Biol. Chem.</i>, vol. 285, no. 33, pp. 25103–25108, 2010. <a href="https://doi.org/10.1074/jbc.R109.041087">doi:10.1074/jbc.R109.041087</a></li>
-      <li id="r14">B. Wang et al., “MinerU: An open-source solution for precise document content extraction,” arXiv:2409.18839, 2024. <a href="https://arxiv.org/abs/2409.18839">arxiv.org/abs/2409.18839</a></li>
-      <li id="r15">A. A. Hagberg, D. A. Schult, P. J. Swart, “Exploring network structure, dynamics, and function using NetworkX,” in <i>Proc. 7th Python in Science Conf. (SciPy 2008)</i>, pp. 11–15, 2008.</li>
-    </ol>
   </div>
 </section>
 
@@ -423,20 +363,23 @@
     <div class="grid-3">
       <div>
         <h3>Team</h3>
-        <p>Brandon Mackey<br>Dhruv Shrivastava<br>Moshood Ayoola Bishi</p>
+        <p>Dhruv Shrivastava</p>
+        <p>Brandon Mackey</p>
+        <p>Moshood Ayoola Bishi</p>
       </div>
       <div>
         <h3>Advisors</h3>
-        <p>Dr. Asahi Tomitaka<br>Dr. Arthur Choi</p>
+        <p>Dr. Asahi Tomitaka</p>
+        <p>Dr. Arthur Choi</p>
         <p class="small">We thank our professors for their guidance and support throughout this project.</p>
       </div>
       <div>
         <h3>Project</h3>
-        <p>College of Computing and Software Engineering, Kennesaw State University<br>AI 7993 Capstone, Fall 2026</p>
+        <p>College of Computing and Software Engineering, Kennesaw State University</p>
         <p class="small"><a href="explore/">Interactive graph</a></p>
       </div>
     </div>
-    <p class="fine">Results are provisional: the annotations have not yet been reviewed by a domain expert. Figures on this site were made by the project team from the annotated papers; claims are attributed to their source papers above.</p>
+    <p class="fine">Results are provisional: the annotations have not yet been reviewed by a domain expert. Figures on this site were made by the project team from the annotated papers.</p>
   </div>
 </footer>
 

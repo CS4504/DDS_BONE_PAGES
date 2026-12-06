@@ -1,0 +1,68 @@
+/* Theme: Story. Full-screen chapters like a talk: big type, black and KSU gold,
+   alternating dark and light sections that snap into place as you scroll. */
+:root {
+  --bg: #0B0B0B;
+  --surface: #161616;
+  --card: #1F1F1F;
+  --ink: #F5F2EA;
+  --ink-2: #CFCAC0;
+  --ink-3: #9A958B;
+  --line: #2C2C2C;
+  --gold: #FFC629;
+  --gold-ink: #FFC629;
+  --serif: "Oswald", "Arial Narrow", sans-serif;
+  color-scheme: dark;
+}
+html { scroll-snap-type: y proximity; }
+body { background: var(--bg); }
+.site-header { background: rgba(11, 11, 11, 0.88); border-bottom-color: #222; }
+.nav a { color: var(--ink-2); }
+.nav a:hover { background: #222; color: #fff; }
+.nav a.active { background: var(--gold); color: #000; }
+.menu-btn { color: var(--ink); border-color: #333; }
+
+.hero, section { min-height: 100vh; display: flex; align-items: center; scroll-snap-align: start; border-bottom: 0; }
+.hero > .wrap, section > .wrap { width: 100%; }
+.hero { padding: 96px 0 64px; }
+.hero h1 { font: 700 clamp(40px, 5.4vw, 78px)/0.98 var(--serif); text-transform: uppercase; color: var(--gold); max-width: 12ch; overflow-wrap: anywhere; }
+.hero .lede { font-size: clamp(18px, 2.2vw, 24px); }
+.eyebrow { color: var(--ink-3); }
+h2 { font: 700 clamp(36px, 5.6vw, 72px)/1.02 var(--serif); text-transform: uppercase; letter-spacing: 0.01em; }
+h3 { font-family: var(--serif); text-transform: uppercase; letter-spacing: 0.02em; }
+.kicker { color: var(--gold); font-size: 15px; }
+.section-head { max-width: 900px; }
+.section-head p { font-size: 20px; }
+
+/* every other chapter flips to light, like alternating slides */
+section:nth-of-type(even) {
+  --bg: #F5F2EA; --surface: #FFFFFF; --card: #EAE5D8; --ink: #111; --ink-2: #3A372F; --ink-3: #6E6A60; --line: #D9D3C3; --gold-ink: #8A6500;
+  background: var(--bg); color: var(--ink); color-scheme: light;
+}
+section:nth-of-type(even) .kicker { color: #8A6500; }
+
+.btn { border-color: var(--ink); color: var(--ink); }
+.btn.primary { background: var(--gold); color: #000; border-color: var(--gold); }
+.stat, .card.tint { background: var(--surface); }
+.stat b, .card .big { font: 700 clamp(40px, 5vw, 64px)/1 var(--serif); color: var(--gold); }
+section:nth-of-type(even) .card .big { color: #111; }
+.card { background: var(--surface); border-color: var(--line); }
+.figure, .hero-figure { background: #fff; border-color: #fff; }
+.figure figcaption, .hero-figure figcaption { color: #555; }
+.figure figcaption b { color: #111; }
+.notice { background: var(--gold); color: #000; }
+.notice strong { color: #000; }
+.step { background: var(--surface); border-color: var(--line); }
+.step::before { background: var(--gold); color: #000; }
+.table-wrap { background: var(--surface); border-color: var(--line); }
+th { background: var(--card); }
+.bar-track { background: var(--card); }
+.bar { background: var(--ink); }
+.node { background: var(--card); color: var(--ink); }
+.sign { background: var(--surface); color: var(--ink); border-color: var(--ink); }
+.arrow { background: var(--ink); }
+.arrow::after { border-left-color: var(--ink); }
+.chip { background: transparent; color: var(--ink); border-color: var(--ink-3); }
+.chip.gold { color: #000; }
+.explore { background: #000; border: 2px solid var(--gold); }
+footer { background: #000; border-top: 2px solid var(--gold); }
+@media (max-width: 760px) { .hero, section { min-height: auto; } html { scroll-snap-type: none; } }
