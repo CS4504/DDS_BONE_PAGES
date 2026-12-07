@@ -15,6 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/story.css">
+<link rel="stylesheet" href="assets/css/landing.css">
 </head>
 <body>
 
@@ -40,22 +41,32 @@
 
 <main id="top">
 
-<!-- ================================================================ hero -->
-<div class="hero">
+<!-- ================================================================ hero: everything the rubric asks for, on one screen -->
+<div class="hero landing">
   <div class="wrap">
-    <div class="hero-grid">
-      <div>
+    <div class="landing-grid">
+      <div class="landing-main">
+        <p class="landing-course">Project AT-1 &middot; AI 7993 Capstone, Section W01 &middot; Fall 2026</p>
         <h1>Mapping How Nanoparticles Affect Bone Density</h1>
-        <p class="lede">Research on nanoparticles for osteoporosis is scattered: each paper tests a few particles, a few genes and one or two cell models. We built a knowledge graph that joins those findings, with every link traced back to the paper, page, experiment, dose and cell model behind it.</p>
-        <div class="btns">
-          <a class="btn primary" href="explore/">Explore the graph</a>
-          <a class="btn ghost" href="#findings">See the findings</a>
+        <p class="landing-sub">AT-1: Predicting Biological Responses of Nanomaterials</p>
+        <p class="lede">A knowledge graph that joins scattered research on nanoparticles and osteoporosis, with every link traced back to the paper, page, experiment, dose and cell model behind it.</p>
+        <div class="btns landing-links">
+          <a class="btn primary" href="docs/AT-1-NanoBoneKG-FinalReport.pdf" target="_blank" rel="noopener">Final Report (PDF)</a>
+          <a class="btn ghost" href="https://github.com/TomitakaLab/Project_DDS-Bone" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn ghost" href="explore/">Interactive graph</a>
+          <a class="btn ghost" href="https://digitalcommons.kennesaw.edu/cday/Fall_2026/Masters_Research/13/" target="_blank" rel="noopener">C-Day entry</a>
         </div>
       </div>
-      <figure class="hero-figure">
-        <img src="assets/img/explainer.png" width="2870" height="2020" alt="A small piece of the knowledge graph: 50 nm silica nanoparticles inhibit NF-kB and osteoclast differentiation and raise osteoblast mineralization; silica and nano-hydroxyapatite both raise osteopontin, which connects the papers.">
-        <figcaption>Six real claims from four papers, zoomed in from the full graph (inset). Thick arrows are reported in two papers.</figcaption>
-      </figure>
+      <aside class="team-card" aria-label="Team">
+        <h2 class="team-title">Team</h2>
+        <ul class="team-list">
+          <li><img src="assets/img/team/shrivastava.jpg" width="156" height="208" alt="Dhruv Shrivastava"><span>Dhruv Shrivastava</span></li>
+          <li><img src="assets/img/team/mackey.jpg" width="208" height="208" alt="Brandon Mackey"><span>Brandon Mackey</span></li>
+          <li><img src="assets/img/team/bishi.jpg" width="219" height="219" alt="Moshood Ayoola Bishi"><span>Moshood Ayoola Bishi</span></li>
+        </ul>
+        <p class="team-meta"><b>Advisors:</b> Dr. Asahi Tomitaka, Dr. Arthur Choi</p>
+        <p class="team-meta">College of Computing and Software Engineering, Kennesaw State University</p>
+      </aside>
     </div>
 
     <div class="stats" role="list">
@@ -64,10 +75,7 @@
       <div class="stat" role="listitem"><b>838</b><span>links, each traceable to its source</span></div>
       <div class="stat" role="listitem"><b>6 of 6</b><span>known-answer checks pass</span></div>
     </div>
-    <div class="notice" role="note">
-      <span aria-hidden="true">●</span>
-      <span><strong>Provisional results.</strong> The annotations combine manual curation with machine-assisted drafting and have not yet been reviewed by a domain expert. Every number here describes what the annotations say.</span>
-    </div>
+    <p class="landing-note"><strong>Provisional results.</strong> The annotations have not yet been reviewed by a domain expert.</p>
   </div>
 </div>
 
@@ -380,6 +388,8 @@
       </div>
       <div>
         <h3>Other links</h3>
+        <p><a href="docs/AT-1-NanoBoneKG-FinalReport.pdf" target="_blank" rel="noopener">Final report (PDF)</a></p>
+        <p><a href="https://github.com/TomitakaLab/Project_DDS-Bone" target="_blank" rel="noopener">GitHub repository</a></p>
         <p><a href="https://digitalcommons.kennesaw.edu/cday/Fall_2026/Masters_Research/13/" target="_blank" rel="noopener">C-Day Computing Showcase, Fall 2026</a><br><span class="small">Our entry on KSU DigitalCommons</span></p>
         <p><a href="https://www.overleaf.com/project/6afb3be9745de12cab8c2226" target="_blank" rel="noopener">Manuscript</a><br><span class="small">On Overleaf</span></p>
       </div>

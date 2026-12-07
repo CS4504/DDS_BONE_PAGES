@@ -5,7 +5,9 @@ This holds only the project website, published from two places: the `main` branc
 - `index.html`: the project page (background, research questions, approach, findings, knowledge discovery study, AI extraction)
 - `explore/`: the interactive graph. `graph.html` is the notebook's own export (`nano_kg_interactive.html`, 331 nodes and 838 edges) with one change: the Paper filter opens on Beck2012_Nanomedicine (`DEFAULT_PAPER`). It loads vis-network 9.1.9 from a public CDN
 - `assets/css/site.css` is the base layout; `assets/css/story.css` is the Story theme on top of it (black and gold, full-screen chapters). Remove the `story.css` link to fall back to the plain cream design
-- `assets/img/`: figures made by the team from the annotated papers
+- `assets/css/landing.css`: the first-screen section (project ID, course, team photos, document and GitHub links)
+- `assets/img/`: figures made by the team from the annotated papers; `assets/img/team/` holds the team photos
+- `docs/`: the final report as a PDF
 - `.nojekyll`: tells GitHub Pages to serve the files as they are
 
 Everything is static, with relative links, so it works from any GitHub Pages address.
