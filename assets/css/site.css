@@ -202,3 +202,8 @@ footer h3 { color: #fff; font-size: 18px; }
 footer a { color: #fff; }
 footer .grid-3 { gap: 28px; }
 footer .fine { margin-top: 32px; padding-top: 20px; border-top: 1px solid #3A362D; font-size: 13px; color: #A39D8F; }
+
+/* footer: four columns on wide screens, two on tablets, one on phones */
+.footer-grid { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } }
